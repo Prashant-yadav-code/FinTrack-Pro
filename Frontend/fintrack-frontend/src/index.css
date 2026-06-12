@@ -1,0 +1,51 @@
+@import "tailwindcss";
+
+/* ✅ USE :root (NOT @theme) */
+:root {
+  --color-bg: #F5F1EB;
+  --color-surface: #FFFFFF;
+
+  --color-primary: #C0843D;
+  --color-primary-light: #E6C79C;
+  --color-primary-dark: #9A6B2F;
+
+  --color-text: #1F2937;
+  --color-text-light: #6B7280;
+  --color-text-muted: #9CA3AF;
+
+  --color-border: #E5E7EB;
+
+  --color-success: #22C55E;
+  --color-danger: #EF4444;
+}
+
+/* Base styles */
+body {
+  @apply font-sans;
+  overflow-x: hidden;
+}
+
+
+
+/* Input style */
+.input {
+  @apply w-full p-2 border border-(--color-border) rounded-lg 
+         bg-gray-50 focus:outline-none focus:ring-2 
+         focus:ring-(--color-primary);
+}
+
+/* Modal animation */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.animate-fadeIn {
+  animation: fadeIn 0.2s ease-out;
+}
